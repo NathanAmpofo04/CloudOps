@@ -1,0 +1,35 @@
+name: Terraform CI
+
+on:
+  push:
+    paths:
+      - "infra/**"
+  pull_request:
+    paths:
+      - "infra/**"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: infra
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v4
+
+      - name: Check formatting
+        run: terraform fmt -check
+
+      - name: Initialize Terraform (offline)
+        run: terraform init -backend=false
+
+      - name: Validate configuration
+        run: terraform validate
