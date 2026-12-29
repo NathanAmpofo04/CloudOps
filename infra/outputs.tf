@@ -17,3 +17,4 @@ output "s3_bucket_name" {
   description = "The name of the private S3 bucket storing frontend files"
   value       = aws_s3_bucket.cloudOpsBucket.id
 }
+# Prints key CloudFront and S3 details so we don't have to hunt in the AWS Console
